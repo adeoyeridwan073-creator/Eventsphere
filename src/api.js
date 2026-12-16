@@ -68,6 +68,11 @@ export async function api(path, { method = 'GET', body, auth = true, retry = tru
     if (await refreshAccess()) return api(path, { method, body, auth, retry: false })
   }
   if (res.status === 204) return null
+  // A reply that isn't JSON means we didn't reach the API (e.g. VITE_API_URL is unset
+  // in production and the host served index.html). Fail loudly instead of returning null.
+  if (!(res.headers.get('content-type') || '').includes('json')) {
+    throw new ApiError(res.status, 'Could not reach the EventSphere server. Please try again later.')
+  }
   const data = await res.json().catch(() => null)
   if (!res.ok) throw new ApiError(res.status, data)
   return data
