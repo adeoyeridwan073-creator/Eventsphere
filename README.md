@@ -2,7 +2,7 @@
 
 The website for EventSphere: browse and search events, sign up, register, see your QR tickets, and for organizers and admins, create, approve and manage events.
 
-**Stack:** React 18, React Router 6, Vite. Talks to the Django API in the `Eventsphere-backend` folder.
+**Stack:** React 18, React Router 7, Vite. Talks to the Django API in the `Eventsphere-backend` folder.
 
 > Needs **Node.js 20.19 or newer** (or 22.12+), because Vite 8 does. Check with `node -v`.
 
