@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api.js'
+import BankForm from '../components/BankForm.jsx'
 import { fromLocalInput, naira, toKobo, toLocalInput } from '../format.js'
 
 const FIELD_NAMES = { name: 'Name', price: 'Price', quantity: 'Quantity', max_per_order: 'Max per order', sales_end: 'Sales end', sales_start: 'Sales start', description: 'Short note' }
@@ -70,6 +71,13 @@ export default function EventForm() {
   const [posterError, setPosterError] = useState('')
   const [dragOver, setDragOver] = useState(false)
   const [payoutsReady, setPayoutsReady] = useState(true)
+  const [linkedBank, setLinkedBank] = useState(null)
+  const bankLinked = (d) => {
+    setPayoutsReady(true)
+    setLinkedBank(d.account)
+    // Drop an earlier "link your bank first" message, now that it's done.
+    setErrors((e) => (e.detail && /bank/i.test([].concat(e.detail).join(' ')) ? { ...e, detail: undefined } : e))
+  }
   const fileInput = useRef(null)
 
   useEffect(() => () => { if (posterPreview) URL.revokeObjectURL(posterPreview) }, [posterPreview])
@@ -249,8 +257,16 @@ export default function EventForm() {
 
         <div className="field">Tickets <span className="hint">Prices in naira (₦). Use 0 for a free ticket. Each type can sell up to its own quantity, and all types together up to the event capacity.</span>
           {!payoutsReady && f.ticket_types.some((t) => Number(t.price) > 0) && (
-            <div className="alert alert-info" style={{ textTransform: 'none', letterSpacing: 0 }}>
-              Paid tickets go on sale once you <Link to="/organizer/payouts">link your bank account</Link>. Ticket money goes straight to it. You can save this event now and link it before you submit.
+            <div className="bank-prompt stack">
+              <p style={{ margin: 0 }}>
+                <b>Paid tickets need a bank account.</b> Ticket money goes straight to it, so link it here before you submit. You can also save a draft now and link it later.
+              </p>
+              <BankForm inline title="Link your bank account" onLinked={bankLinked} />
+            </div>
+          )}
+          {linkedBank && (
+            <div className="alert alert-ok" role="status" style={{ textTransform: 'none', letterSpacing: 0 }}>
+              Bank linked: {linkedBank.bank_name} •••• {linkedBank.account_last4}. Paid tickets can go on sale once this event is approved.
             </div>
           )}
           <div className="stack" style={{ gap: 10 }}>

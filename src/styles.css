@@ -530,3 +530,9 @@ tbody tr:hover { background: #FAFFE6; }
 @media (max-width: 380px) { .brand { font-size: 17px; } }
 .short-label { display: none; }
 @media (max-width: 640px) { .long-label { display: none; } .short-label { display: inline; } }
+
+/* Bank form inside the event form */
+.bank-prompt { border: 2px solid var(--ink); background: var(--info-bg); padding: 18px; gap: 14px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.bank-inline { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--lime); padding: 18px; gap: 14px; }
+.bank-inline h2 { margin: 0; }
+@media (max-width: 600px) { .bank-prompt, .bank-inline { padding: 14px; } .bank-inline { box-shadow: 4px 4px 0 var(--lime); } }
