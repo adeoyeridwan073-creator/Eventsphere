@@ -46,6 +46,8 @@ npm run build             # the site is written to dist/
 | `/organizer/events/:slug/promos` | Make and manage promo codes | organizers |
 | `/organizer/events/:slug/checkin` | Door check-in: scan QR codes with the camera or type codes | organizers |
 | `/organizer/events/:slug/attendees` | Attendee list with search and CSV export, waitlist and email attendees | organizers |
+| `/organizer/events/:slug/staff` | Make one-time codes for door staff, see who joined, remove them | organizers |
+| `/door` | Use a staff code; events you can scan for | signed in |
 | `/admin` | Platform numbers and events waiting for approval | admins |
 
 ## Where things are

@@ -20,6 +20,7 @@ export default function CheckIn() {
   const [event, setEvent] = useState(null)
   const [stats, setStats] = useState(null)
   const [recent, setRecent] = useState([])
+  const [canUndo, setCanUndo] = useState(false) // the organizer can; door staff can't
   const [result, setResult] = useState(null)
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
@@ -35,7 +36,7 @@ export default function CheckIn() {
   soundRef.current = sound
 
   const load = useCallback(() => {
-    api(`/events/${slug}/checkin/`).then((d) => { setStats(d.stats); setRecent(d.recent) }).catch((e) => setError(e.message))
+    api(`/events/${slug}/checkin/`).then((d) => { setStats(d.stats); setRecent(d.recent); setCanUndo(d.can_undo) }).catch((e) => setError(e.message))
   }, [slug])
 
   useEffect(() => {
@@ -162,7 +163,7 @@ export default function CheckIn() {
     <div className="wrap door">
       <div className="door-head">
         <div style={{ minWidth: 0 }}>
-          <Link to="/organizer" className="small" style={{ color: 'var(--ink)', fontWeight: 800 }}>← Dashboard</Link>
+          <Link to={canUndo ? '/organizer' : '/door'} className="small" style={{ color: 'var(--ink)', fontWeight: 800 }}>{canUndo ? '← Dashboard' : '← Door'}</Link>
           <h1>{event.title}</h1>
           <div className="small" style={{ color: 'var(--ink)' }}>{fmtDate(event.start_time, {}, tz)} · doors {fmtTime(event.start_time, tz)} · {event.venue_name || 'Online'}</div>
         </div>
@@ -207,7 +208,7 @@ export default function CheckIn() {
                   <div className="door-note">at {fmtTime(result.checked_in_at, tz)}{result.by ? ` by ${result.by}` : ''}</div>
                 )}
                 {['invalid', 'wrong', 'cancelled'].includes(result.result) && <div className="door-note">{result.message}</div>}
-                {result.result === 'admitted' && (
+                {canUndo && result.result === 'admitted' && (
                   <button className="btn btn-sm" onClick={() => undo(result.ticket_code)}>Undo</button>
                 )}
               </div>
@@ -240,7 +241,7 @@ export default function CheckIn() {
                 <li key={r.ticket_code}>
                   <b>{fmtTime(r.checked_in_at, tz)}</b>
                   <span><strong>{r.name}</strong><small>{r.ticket_type} · {r.ticket_code}</small></span>
-                  <button className="btn btn-ghost btn-sm" onClick={() => undo(r.ticket_code)} aria-label={`Undo check-in for ${r.name}`} disabled={closed}>Undo</button>
+                  {canUndo && <button className="btn btn-ghost btn-sm" onClick={() => undo(r.ticket_code)} aria-label={`Undo check-in for ${r.name}`} disabled={closed}>Undo</button>}
                 </li>
               ))}
             </ol>

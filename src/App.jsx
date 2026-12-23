@@ -11,6 +11,8 @@ import MyTickets from './pages/MyTickets.jsx'
 import OrganizerDashboard from './pages/OrganizerDashboard.jsx'
 import EventForm from './pages/EventForm.jsx'
 import Attendees from './pages/Attendees.jsx'
+import Door from './pages/Door.jsx'
+import DoorStaff from './pages/DoorStaff.jsx'
 import CheckIn from './pages/CheckIn.jsx'
 import Promos from './pages/Promos.jsx'
 import Payouts from './pages/Payouts.jsx'
@@ -38,10 +40,12 @@ export default function App() {
         <Route path="organizer/events/new" element={<RequireAuth role="organizer"><EventForm key="new" /></RequireAuth>} />
         <Route path="organizer/events/:slug/edit" element={<RequireAuth role="organizer"><EventForm key="edit" /></RequireAuth>} />
         <Route path="organizer/events/:slug/attendees" element={<RequireAuth role="organizer"><Attendees /></RequireAuth>} />
+        <Route path="organizer/events/:slug/staff" element={<RequireAuth role="organizer"><DoorStaff /></RequireAuth>} />
+        <Route path="door" element={<RequireAuth><Door /></RequireAuth>} />
         <Route path="organizer/payouts" element={<RequireAuth role="organizer"><Payouts /></RequireAuth>} />
         <Route path="organizer/events/:slug/report" element={<RequireAuth role="organizer"><Report /></RequireAuth>} />
         <Route path="organizer/events/:slug/promos" element={<RequireAuth role="organizer"><Promos /></RequireAuth>} />
-        <Route path="organizer/events/:slug/checkin" element={<RequireAuth role="organizer"><CheckIn /></RequireAuth>} />
+        <Route path="organizer/events/:slug/checkin" element={<RequireAuth><CheckIn /></RequireAuth>} />
         <Route path="admin" element={<RequireAuth role="admin"><AdminDashboard /></RequireAuth>} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />

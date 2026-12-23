@@ -16,7 +16,7 @@ export default function Login() {
   const [busy, setBusy] = useState(false)
 
   const [pending, setPending] = useState(null) // waiting for the emailed code
-  const enter = (user) => navigate(safeNext(params.get('next')) || (user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : '/'))
+  const enter = (user) => navigate(safeNext(params.get('next')) || (user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : user.on_the_door ? '/door' : '/'))
 
   const submit = async (e) => {
     e.preventDefault()

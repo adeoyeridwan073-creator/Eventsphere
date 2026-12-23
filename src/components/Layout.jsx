@@ -23,6 +23,7 @@ function Header() {
         <nav className="nav" aria-label="Main">
           <NavLink to="/" end>Events</NavLink>
           {user && <NavLink to="/tickets">My tickets</NavLink>}
+          {user?.on_the_door && <NavLink to="/door">Door</NavLink>}
           {isOrganizer && <NavLink to="/organizer">Organizer</NavLink>}
           {isAdmin && <NavLink to="/admin">Admin</NavLink>}
         </nav>
@@ -53,6 +54,7 @@ function Footer() {
         <nav aria-label="Footer">
           <Link to="/">Events</Link>
           <Link to="/signup?role=organizer">Host an event</Link>
+          <Link to="/door">Door staff</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
           <Link to="/refunds">Refunds</Link>

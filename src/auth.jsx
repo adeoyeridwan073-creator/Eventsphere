@@ -61,6 +61,8 @@ export function AuthProvider({ children }) {
     return finish(await api('/auth/register/', { method: 'POST', body: fields, auth: false }))
   }, [])
 
+  const refreshUser = useCallback(async () => setUser(await api('/auth/me/')), [])
+
   const logout = useCallback(() => {
     // Tell the server so the refresh token stops working too, then forget it here.
     const refresh = tokens.get()?.refresh
@@ -76,6 +78,7 @@ export function AuthProvider({ children }) {
     signup,
     verifyCode,
     logout,
+    refreshUser,
     isOrganizer: user && (user.role === 'organizer' || user.role === 'admin'),
     isAdmin: user?.role === 'admin',
   }

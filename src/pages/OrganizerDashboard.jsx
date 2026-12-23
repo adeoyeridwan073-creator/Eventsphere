@@ -97,6 +97,9 @@ export default function OrganizerDashboard() {
                       {ev.status === 'published' && (
                         <Link className="btn btn-primary btn-sm" to={`/organizer/events/${ev.slug}/checkin`}>Check-in</Link>
                       )}
+                      {ev.status === 'published' && (
+                        <Link className="btn btn-ghost btn-sm" to={`/organizer/events/${ev.slug}/staff`}>Door staff</Link>
+                      )}
                       {['published', 'cancelled'].includes(ev.status) && (
                         <Link className="btn btn-ghost btn-sm" to={`/organizer/events/${ev.slug}/report`}>Sales</Link>
                       )}
