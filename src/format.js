@@ -55,14 +55,26 @@ export const spotsLabel = (ev) => {
   return `${ev.spots_left} of ${ev.capacity} spots left`
 }
 
-// For <input type="datetime-local">: ISO → "YYYY-MM-DDTHH:mm" in the browser's time, and back.
-export const toLocalInput = (iso) => {
-  if (!iso) return ''
-  const d = new Date(iso)
-  const pad = (n) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+// For <input type="datetime-local">: ISO <-> "YYYY-MM-DDTHH:mm" in the event's own time zone,
+// so 7 PM typed by an organizer anywhere in the world is 7 PM at the venue.
+const wallClock = (date, tz) => {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...tzOpt(tz),
+    }).formatToParts(date).map((x) => [x.type, x.value]),
+  )
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`
 }
-export const fromLocalInput = (v) => (v ? new Date(v).toISOString() : null)
+export const toLocalInput = (iso, tz) => (iso ? wallClock(new Date(iso), tz) : '')
+export const fromLocalInput = (v, tz) => {
+  if (!v) return null
+  const wanted = Date.parse(`${v.slice(0, 16)}Z`)
+  // Read the time as UTC, see how far off the zone's clock is, and correct. The second pass
+  // settles times close to a daylight-saving change.
+  let t = wanted
+  for (let i = 0; i < 2; i++) t += wanted - Date.parse(`${wallClock(new Date(t), tz)}Z`)
+  return new Date(t).toISOString()
+}
 
 export const STATUS_LABEL = {
   draft: 'Draft',

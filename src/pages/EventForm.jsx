@@ -106,10 +106,10 @@ export default function EventForm() {
       setF({
         ...EMPTY, ...ev,
         category_id: ev.category?.id || '',
-        start_time: toLocalInput(ev.start_time),
-        end_time: toLocalInput(ev.end_time),
+        start_time: toLocalInput(ev.start_time, ev.timezone),
+        end_time: toLocalInput(ev.end_time, ev.timezone),
         agenda: ev.agenda || [],
-        ticket_types: (ev.ticket_types || []).map((t) => ({ ...t, price: String(t.price / 100), sales_end: toLocalInput(t.sales_end) })),
+        ticket_types: (ev.ticket_types || []).map((t) => ({ ...t, price: String(t.price / 100), sales_end: toLocalInput(t.sales_end, ev.timezone) })),
       })
       setSavedPoster(ev.poster || '')
       setLoaded(true)
@@ -131,14 +131,14 @@ export default function EventForm() {
       category_id: f.category_id || null, mode: f.mode,
       venue_name: f.mode === 'in_person' ? f.venue_name : '', address: f.mode === 'in_person' ? f.address : '',
       city: f.mode === 'in_person' ? f.city : '', online_url: f.mode === 'online' ? f.online_url : '',
-      start_time: fromLocalInput(f.start_time), end_time: fromLocalInput(f.end_time),
+      start_time: fromLocalInput(f.start_time, f.timezone), end_time: fromLocalInput(f.end_time, f.timezone),
       capacity: Number(f.capacity),
       agenda: f.agenda.filter((a) => a.time.trim() && a.title.trim()),
       ticket_types: f.ticket_types.map((t) => ({
         ...(t.id ? { id: t.id } : {}),
         name: t.name.trim(), description: (t.description || '').trim(),
         price: toKobo(t.price), quantity: Number(t.quantity), max_per_order: Number(t.max_per_order) || 10,
-        sales_start: t.sales_start || null, sales_end: fromLocalInput(t.sales_end),
+        sales_start: t.sales_start || null, sales_end: fromLocalInput(t.sales_end, f.timezone),
       })),
     }
     try {
@@ -209,6 +209,7 @@ export default function EventForm() {
           <label className="field">Starts<input type="datetime-local" required value={f.start_time} onChange={set('start_time')} />{err('start_time')}</label>
           <label className="field">Ends<input type="datetime-local" required value={f.end_time} onChange={set('end_time')} />{err('end_time')}</label>
         </div>
+        <span className="hint">{!f.timezone || f.timezone === 'Africa/Lagos' ? 'Times are Nigerian time (WAT), wherever you are.' : `Times are in the event's time zone (${f.timezone}).`}</span>
 
         <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
           <legend className="field" style={{ marginBottom: 8 }}>Where</legend>

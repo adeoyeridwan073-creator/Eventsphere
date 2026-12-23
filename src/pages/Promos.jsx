@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api.js'
-import { fmtDate, fmtTime, naira, toKobo } from '../format.js'
+import { fmtDate, fmtTime, fromLocalInput, naira, toKobo } from '../format.js'
 
 const EMPTY = { code: '', kind: 'percent', value: '', ticket_types: [], max_uses: '', ends_at: '' }
-
-// Turn a <input type="datetime-local"> value into an ISO time (the browser's own time zone).
-const fromLocal = (v) => (v ? new Date(v).toISOString() : null)
 
 export default function Promos() {
   const { slug } = useParams()
@@ -37,7 +34,7 @@ export default function Promos() {
         value: form.kind === 'fixed' ? toKobo(form.value) : Number(form.value),
         ticket_types: form.ticket_types,
         max_uses: form.max_uses === '' ? null : Number(form.max_uses),
-        ends_at: fromLocal(form.ends_at),
+        ends_at: fromLocalInput(form.ends_at, event?.timezone),
       }
       const made = await api('/promos/', { method: 'POST', body })
       setMsg({ type: 'ok', text: `${made.code} is live: ${made.label}.` })

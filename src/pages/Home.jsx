@@ -8,7 +8,7 @@ const WHEN = {
   any: () => ({}),
   weekend: () => {
     const now = new Date()
-    const sat = new Date(now); sat.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7)); sat.setHours(0, 0, 0, 0)
+    const sat = new Date(now); sat.setDate(now.getDate() + (now.getDay() === 0 ? -1 : 6 - now.getDay())); sat.setHours(0, 0, 0, 0)
     const mon = new Date(sat); mon.setDate(sat.getDate() + 2)
     return { starts_after: (sat < now ? now : sat).toISOString(), starts_before: mon.toISOString() }
   },
