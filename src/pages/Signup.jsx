@@ -8,7 +8,7 @@ export default function Signup() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [f, setF] = useState({
-    first_name: '', last_name: '', email: '', password: '',
+    first_name: '', last_name: '', phone: '', email: '', password: '',
     role: params.get('role') === 'organizer' ? 'organizer' : 'attendee',
   })
   const [errors, setErrors] = useState({})
@@ -19,7 +19,7 @@ export default function Signup() {
     e.preventDefault()
     setBusy(true); setErrors({})
     try {
-      const user = await signup({ ...f, email: f.email.trim() })
+      const user = await signup({ ...f, phone: f.phone.trim(), email: f.email.trim() })
       const next = params.get('next')
       navigate(safeNext(next) || (user.role === 'organizer' ? '/organizer' : '/'))
     } catch (err) {
@@ -51,7 +51,9 @@ export default function Signup() {
             <label className="field">First name<input required autoComplete="given-name" value={f.first_name} onChange={set('first_name')} />{fieldErr('first_name')}</label>
             <label className="field">Last name<input required autoComplete="family-name" value={f.last_name} onChange={set('last_name')} />{fieldErr('last_name')}</label>
           </div>
-          <label className="field">Email<input type="email" required autoComplete="email" value={f.email} onChange={set('email')} />{fieldErr('email')}</label>
+          <label className="field">Phone number<input type="tel" required autoComplete="tel" placeholder="0803 123 4567" value={f.phone} onChange={set('phone')} />
+            <span className="hint">You can sign in with this or your email. Outside Nigeria, start with + and your country code.</span>{fieldErr('phone')}</label>
+          <label className="field">Email<input type="email" required autoComplete="email" value={f.email} onChange={set('email')} /><span className="hint">We send your tickets here.</span>{fieldErr('email')}</label>
           <label className="field">Password
             <input type="password" required minLength={8} autoComplete="new-password" value={f.password} onChange={set('password')} />
             <span className="hint">At least 8 characters, not too common.</span>

@@ -7,6 +7,8 @@ export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const [by, setBy] = useState('phone') // phone | email
+  const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -16,11 +18,11 @@ export default function Login() {
     e.preventDefault()
     setBusy(true); setError('')
     try {
-      const user = await login(email.trim(), password)
+      const user = await login(by === 'phone' ? { phone: phone.trim() } : { email: email.trim() }, password)
       const next = params.get('next')
       navigate(safeNext(next) || (user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : '/'))
     } catch (err) {
-      setError(err.status === 401 ? 'That email and password don\'t match an account.' : err.message)
+      setError(err.status === 401 ? `That ${by === 'phone' ? 'phone number' : 'email'} and password don't match an account.` : err.message)
     } finally { setBusy(false) }
   }
 
@@ -33,9 +35,22 @@ export default function Login() {
             <p className="small" style={{ margin: 0 }}>Sign in to register for events and see your tickets.</p>
           </div>
           {error && <div className="alert alert-err" role="alert">{error}</div>}
-          <label className="field">Email
-            <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
+          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend className="field" style={{ marginBottom: 8 }}>Sign in with</legend>
+            <div className="segmented">
+              <label><input type="radio" name="by" checked={by === 'phone'} onChange={() => { setBy('phone'); setError('') }} /> Phone number</label>
+              <label><input type="radio" name="by" checked={by === 'email'} onChange={() => { setBy('email'); setError('') }} /> Email</label>
+            </div>
+          </fieldset>
+          {by === 'phone' ? (
+            <label key="phone" className="field">Your phone number
+              <input type="tel" autoComplete="username" required placeholder="0803 123 4567" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            </label>
+          ) : (
+            <label key="email" className="field">Your email
+              <input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            </label>
+          )}
           <label className="field">Password
             <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>

@@ -46,8 +46,9 @@ export function AuthProvider({ children }) {
     return data.user
   }
 
-  const login = useCallback(async (email, password) => {
-    return finish(await api('/auth/login/', { method: 'POST', body: { email, password }, auth: false }))
+  // who: { phone } or { email }
+  const login = useCallback(async (who, password) => {
+    return finish(await api('/auth/login/', { method: 'POST', body: { ...who, password }, auth: false }))
   }, [])
 
   const signup = useCallback(async (fields) => {

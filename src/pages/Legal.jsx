@@ -23,7 +23,7 @@ export function Privacy() {
     <Page title="Privacy">
       <h2>What we collect</h2>
       <ul>
-        <li><b>Your account:</b> name, email address, password and whether you attend or host events.</li>
+        <li><b>Your account:</b> name, phone number, email address, password and whether you attend or host events.</li>
         <li><b>Your bookings:</b> tickets, orders, waitlists and when you checked in at the door.</li>
         <li><b>If you host:</b> your event details and payout account. We keep the last 4 digits of the account number; Paystack holds the rest.</li>
       </ul>
