@@ -35,6 +35,7 @@ npm run build             # the site is written to dist/
 | `/checkout/complete` | Where Paystack sends buyers back: confirms the order and shows the receipt | signed in |
 | `/checkout/test-payment` | Test payment page (only when the API runs with `PAYSTACK_FAKE=1`) | signed in |
 | `/login`, `/signup` | Sign in / create an account (attend or host) | everyone |
+| `/privacy`, `/terms`, `/refunds` | Site policies | everyone |
 | `/tickets` | Your tickets with QR codes, plus the waitlists you're on | signed in |
 | `/organizer` | Your numbers and events: edit, submit, cancel | organizers |
 | `/organizer/events/new` | Create an event, with poster and ticket types | organizers |

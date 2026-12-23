@@ -16,6 +16,7 @@ import Report from './pages/Report.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
 import CheckoutComplete from './pages/CheckoutComplete.jsx'
 import TestPayment from './pages/TestPayment.jsx'
+import { Privacy, Refunds, Terms } from './pages/Legal.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -38,6 +39,9 @@ export default function App() {
         <Route path="organizer/events/:slug/promos" element={<RequireAuth role="organizer"><Promos /></RequireAuth>} />
         <Route path="organizer/events/:slug/checkin" element={<RequireAuth role="organizer"><CheckIn /></RequireAuth>} />
         <Route path="admin" element={<RequireAuth role="admin"><AdminDashboard /></RequireAuth>} />
+        <Route path="privacy" element={<Privacy />} />
+        <Route path="terms" element={<Terms />} />
+        <Route path="refunds" element={<Refunds />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -58,6 +58,7 @@ export default function Signup() {
             {fieldErr('password')}
           </label>
           <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
+          <p className="small center" style={{ margin: 0 }}>By creating an account you agree to our <Link to="/terms">terms</Link> and <Link to="/privacy">privacy policy</Link>.</p>
           <p className="small center" style={{ margin: 0 }}>Already have an account? <Link to="/login">Sign in</Link></p>
         </form>
       </div>

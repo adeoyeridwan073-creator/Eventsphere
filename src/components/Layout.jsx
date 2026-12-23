@@ -55,6 +55,9 @@ function Footer() {
         <nav aria-label="Footer">
           <Link to="/">Events</Link>
           <Link to="/signup?role=organizer">Host an event</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/refunds">Refunds</Link>
           {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>}
           <span>© {new Date().getFullYear()}</span>
         </nav>

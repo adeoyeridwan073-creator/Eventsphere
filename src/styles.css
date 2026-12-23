@@ -536,3 +536,10 @@ tbody tr:hover { background: #FAFFE6; }
 .bank-inline { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--lime); padding: 18px; gap: 14px; }
 .bank-inline h2 { margin: 0; }
 @media (max-width: 600px) { .bank-prompt, .bank-inline { padding: 14px; } .bank-inline { box-shadow: 4px 4px 0 var(--lime); } }
+
+/* Privacy, terms and refunds */
+.legal { max-width: 760px; padding-bottom: 64px; }
+.legal h2 { font-size: 26px; margin: 32px 0 10px; }
+.legal p, .legal li { font-size: 17px; line-height: 1.6; }
+.legal ul { padding-left: 20px; }
+.legal li + li { margin-top: 6px; }
