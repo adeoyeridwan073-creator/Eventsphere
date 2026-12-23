@@ -1,8 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
-
-// Set VITE_CONTACT_EMAIL in .env (or on Vercel). Without it the footer leaves Contact out.
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL
+import { CONTACT_EMAIL, CONTACT_PHONE, phoneHref } from '../contact.js'
 
 export function Logo({ size = 30 }) {
   return (
@@ -59,6 +57,7 @@ function Footer() {
           <Link to="/terms">Terms</Link>
           <Link to="/refunds">Refunds</Link>
           {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>}
+          {CONTACT_PHONE && <a href={phoneHref(CONTACT_PHONE)} aria-label={`Call us on ${CONTACT_PHONE}`}>{CONTACT_PHONE}</a>}
           <span>© {new Date().getFullYear()}</span>
         </nav>
       </div>

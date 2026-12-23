@@ -1,7 +1,12 @@
 import { Link } from 'react-router-dom'
+import { CONTACT_EMAIL, CONTACT_PHONE, phoneHref } from '../contact.js'
 
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL
-const Contact = () => (CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <>the EventSphere team</>)
+const Contact = () => {
+  const email = CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  const phone = CONTACT_PHONE && <a href={phoneHref(CONTACT_PHONE)}>{CONTACT_PHONE}</a>
+  if (email && phone) return <>{email} or {phone}</>
+  return email || phone || <>the EventSphere team</>
+}
 
 function Page({ title, children }) {
   return (
