@@ -40,7 +40,9 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('storage', onStorage)
   }, [])
 
+  // Signs in, unless the server wants an emailed code first: then returns { code_required, challenge, sent_to }.
   const finish = (data) => {
+    if (data.code_required) return data
     tokens.set({ access: data.access, refresh: data.refresh })
     setUser(data.user)
     return data.user
@@ -49,6 +51,10 @@ export function AuthProvider({ children }) {
   // who: { phone } or { email }
   const login = useCallback(async (who, password) => {
     return finish(await api('/auth/login/', { method: 'POST', body: { ...who, password }, auth: false }))
+  }, [])
+
+  const verifyCode = useCallback(async (challenge, code) => {
+    return finish(await api('/auth/code/verify/', { method: 'POST', body: { challenge, code }, auth: false }))
   }, [])
 
   const signup = useCallback(async (fields) => {
@@ -68,6 +74,7 @@ export function AuthProvider({ children }) {
     loading,
     login,
     signup,
+    verifyCode,
     logout,
     isOrganizer: user && (user.role === 'organizer' || user.role === 'admin'),
     isAdmin: user?.role === 'admin',

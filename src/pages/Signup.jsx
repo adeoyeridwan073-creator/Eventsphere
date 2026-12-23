@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import CodeStep from '../components/CodeStep.jsx'
 import { useAuth } from '../auth.jsx'
 import { safeNext } from '../safety.js'
 
@@ -15,19 +16,24 @@ export default function Signup() {
   const [busy, setBusy] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
+  const [pending, setPending] = useState(null) // waiting for the emailed code
+  const enter = (user) => navigate(safeNext(params.get('next')) || (user.role === 'organizer' ? '/organizer' : '/'))
+
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true); setErrors({})
     try {
-      const user = await signup({ ...f, phone: f.phone.trim(), email: f.email.trim() })
-      const next = params.get('next')
-      navigate(safeNext(next) || (user.role === 'organizer' ? '/organizer' : '/'))
+      const result = await signup({ ...f, phone: f.phone.trim(), email: f.email.trim() })
+      if (result.code_required) setPending(result)
+      else enter(result)
     } catch (err) {
       setErrors(err.data && typeof err.data === 'object' ? err.data : { non_field_errors: [err.message] })
     } finally { setBusy(false) }
   }
 
   const fieldErr = (k) => errors[k] && <span className="field-error">{[].concat(errors[k]).join(' ')}</span>
+
+  if (pending) return <CodeStep pending={pending} onDone={enter} onBack={() => setPending(null)} />
 
   return (
     <div className="wrap">

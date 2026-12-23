@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import CodeStep from '../components/CodeStep.jsx'
 import { useAuth } from '../auth.jsx'
 import { safeNext } from '../safety.js'
 
@@ -14,17 +15,22 @@ export default function Login() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
+  const [pending, setPending] = useState(null) // waiting for the emailed code
+  const enter = (user) => navigate(safeNext(params.get('next')) || (user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : '/'))
+
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true); setError('')
     try {
-      const user = await login(by === 'phone' ? { phone: phone.trim() } : { email: email.trim() }, password)
-      const next = params.get('next')
-      navigate(safeNext(next) || (user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : '/'))
+      const result = await login(by === 'phone' ? { phone: phone.trim() } : { email: email.trim() }, password)
+      if (result.code_required) setPending(result)
+      else enter(result)
     } catch (err) {
       setError(err.status === 401 ? `That ${by === 'phone' ? 'phone number' : 'email'} and password don't match an account.` : err.message)
     } finally { setBusy(false) }
   }
+
+  if (pending) return <CodeStep pending={pending} onDone={enter} onBack={() => setPending(null)} />
 
   return (
     <div className="wrap">
