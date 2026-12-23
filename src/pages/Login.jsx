@@ -40,6 +40,7 @@ export default function Login() {
             <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <p className="small center" style={{ margin: 0 }}><Link to="/forgot-password">Forgot your password?</Link></p>
           <p className="small center" style={{ margin: 0 }}>New here? <Link to={`/signup${params.get('next') ? `?next=${encodeURIComponent(params.get('next'))}` : ''}`}>Create an account</Link></p>
         </form>
       </div>

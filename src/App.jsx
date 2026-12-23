@@ -4,6 +4,8 @@ import RequireAuth from './components/RequireAuth.jsx'
 import Home from './pages/Home.jsx'
 import EventDetail from './pages/EventDetail.jsx'
 import Login from './pages/Login.jsx'
+import ForgotPassword from './pages/ForgotPassword.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
 import Signup from './pages/Signup.jsx'
 import MyTickets from './pages/MyTickets.jsx'
 import OrganizerDashboard from './pages/OrganizerDashboard.jsx'
@@ -26,6 +28,8 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="events/:slug" element={<EventDetail />} />
         <Route path="login" element={<Login />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
         <Route path="signup" element={<Signup />} />
         <Route path="tickets" element={<RequireAuth><MyTickets /></RequireAuth>} />
         <Route path="checkout/complete" element={<RequireAuth><CheckoutComplete /></RequireAuth>} />
