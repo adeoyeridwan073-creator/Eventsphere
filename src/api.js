@@ -2,7 +2,9 @@
 // It adds the JWT access token, refreshes it once when it expires, and
 // turns Django REST error responses into readable messages.
 
-const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') + '/api'
+// The live API, used when a build has no VITE_API_URL, so every copy of the site still finds its events.
+const LIVE_API = import.meta.env.PROD ? 'https://eventspherebackend-production-5c8c43c1.up.railway.app' : ''
+const BASE = (import.meta.env.VITE_API_URL || LIVE_API).replace(/\/$/, '') + '/api'
 export const TOKENS_KEY = 'eventsphere.tokens'
 const KEY = TOKENS_KEY
 
