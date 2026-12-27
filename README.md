@@ -17,7 +17,7 @@ The website for EventSphere: browse and search events, sign up, register, see yo
    ```
 3. Open http://localhost:5173
 
-While developing, Vite forwards every `/api/...` call to Django on port 8000, so you don't need any settings. Sign in with the demo accounts from the backend README (for example `attendee@eventsphere.test` / `EventSphere#2026`).
+While developing, Vite forwards every `/api/...` call to Django on port 8000, so you don't need any settings. Sign in with the demo accounts listed in the backend README.
 
 ## Build for production
 
